@@ -5,18 +5,18 @@
 class Scythe < Formula
   desc "Polyglot SQL-to-code generator with built-in linting and formatting"
   homepage "https://github.com/Goldziher/scythe"
-  version "0.21.0"
+  version "0.21.1"
   license "MIT"
 
-  url "https://github.com/Goldziher/scythe/releases/download/v0.21.0/scythe-aarch64-apple-darwin.tar.gz"
-  sha256 "c0cd7c286fcf59e914815812844f547992d604c1a20861bbdf278433178b8fef"
+  url "https://github.com/Goldziher/scythe/releases/download/v0.21.1/scythe-aarch64-apple-darwin.tar.gz"
+  sha256 "582eb281a3376686f038d57cd4294cfac6b63d387d5d90981b84943d549e87fc"
 
   depends_on :macos
 
   on_macos do
     on_intel do
-      url "https://github.com/Goldziher/scythe/releases/download/v0.21.0/scythe-x86_64-apple-darwin.tar.gz"
-      sha256 "00bb9652c9398a5c3b3ac3e96e35e039c9056e3b70224a2ee8983065b2f6957d"
+      url "https://github.com/Goldziher/scythe/releases/download/v0.21.1/scythe-x86_64-apple-darwin.tar.gz"
+      sha256 "9d9a57babc38963b1c2ee2dd003b15e3ccef2f717bf04ec9ce58d6b95ad891b6"
     end
   end
 
