@@ -5,24 +5,24 @@
 class AiRulez < Formula
   desc "Standards-compliant lifecycle tool for agent knowledge and capabilities: author, generate, bundle, validate, govern, publish"
   homepage "https://goldziher.github.io/ai-rulez/"
-  version "5.18.0"
+  version "5.18.1"
   license all_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     depends_on arch: :arm64
 
-    url "https://github.com/Goldziher/ai-rulez/releases/download/v5.18.0/ai-rulez_5.18.0_darwin_arm64.tar.gz"
-    sha256 "f5aa597498f58f32a133fe5a158339912ff6c6e40180ac6ee08a960a9bcfc545"
+    url "https://github.com/Goldziher/ai-rulez/releases/download/v5.18.1/ai-rulez_5.18.1_darwin_arm64.tar.gz"
+    sha256 "7cfd7e6de35e2efad87ba25133b6e5edb97a603858479162f1c9780eb8147713"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Goldziher/ai-rulez/releases/download/v5.18.0/ai-rulez_5.18.0_linux_arm64.tar.gz"
-      sha256 "7d36cf6a8b56bd031b6cb2161a271bdf6fbd4fa872d859b8101569dd7702f419"
+      url "https://github.com/Goldziher/ai-rulez/releases/download/v5.18.1/ai-rulez_5.18.1_linux_arm64.tar.gz"
+      sha256 "eb619ca131cce63322dc9f97cc1d51c9897959d118851513411b366e3a4db785"
     end
     on_intel do
-      url "https://github.com/Goldziher/ai-rulez/releases/download/v5.18.0/ai-rulez_5.18.0_linux_amd64.tar.gz"
-      sha256 "16de3a30af9733f122e6363fa8424a8cef89e0e6b576bd4faedf1d571cbfff3c"
+      url "https://github.com/Goldziher/ai-rulez/releases/download/v5.18.1/ai-rulez_5.18.1_linux_amd64.tar.gz"
+      sha256 "7bb86cd9076752d98e663a0b7b638f02fa8f73a074b0f2e4056076907fe1feba"
     end
   end
 
