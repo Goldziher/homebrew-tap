@@ -14,11 +14,17 @@ on:
       - "Formula/*.rb"
       - ".github/workflows/auto-bottle.yml"
       - ".github/tests/test_auto_bottle.py"
+      - "mise.toml"
+      - "mise.lock"
+      - "toolchains.toml"
   pull_request:
     paths:
       - "Formula/*.rb"
       - ".github/workflows/auto-bottle.yml"
       - ".github/tests/test_auto_bottle.py"
+      - "mise.toml"
+      - "mise.lock"
+      - "toolchains.toml"
 
 concurrency:
   group: auto-bottle-${{ github.sha }}
@@ -37,6 +43,8 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           fetch-depth: 2
+
+      - uses: xberg-io/actions/setup-mise@v1
 
       - name: Test bottle dispatch rules
         run: python3 -B -m unittest discover -s .github/tests -v
@@ -78,7 +86,7 @@ jobs:
             url_line="$(grep -E '^[[:space:]]*url ' "$file" | head -1)"
             repo="$(printf '%s' "$url_line" | grep -oE 'github\.com/[^/"]+/[^/"]+' | head -1 | sed -E 's#github\.com/##; s#\.git$##')"
 
-            if printf '%s' "$url_line" | grep -qE '/archive/'; then
+            if grep -q '/archive/' <<<"$url_line"; then
               tag="$(printf '%s' "$url_line" | sed -E 's#.*/archive/(refs/tags/)?##; s#\.tar\.gz".*##')"
             else
               # git-source formula (e.g. spikard): derive the tag from the version field.
