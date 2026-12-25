@@ -5,20 +5,15 @@
 class Scythe < Formula
   desc "Polyglot SQL-to-code generator with built-in linting and formatting"
   homepage "https://github.com/Goldziher/scythe"
-  version "0.22.2"
+  version "0.23.0"
   license "MIT"
 
-  url "https://github.com/Goldziher/scythe/releases/download/v0.22.2/scythe-aarch64-apple-darwin.tar.gz"
-  sha256 "c8c1df24e60e4bdeb0d83edab8a5b14b11ce56be8000ed0d0ac3647aa78e53a7"
+  url "https://github.com/Goldziher/scythe/releases/download/v0.23.0/scythe-aarch64-apple-darwin.tar.gz"
+  sha256 "bbd1473833d79fcd38b84fa18231725d8b0f7f227f30936e9400e57ff8ff2422"
 
+  # No Intel macOS binary is published; on Intel, run: cargo install scythe-cli
+  depends_on arch: :arm64
   depends_on :macos
-
-  on_macos do
-    on_intel do
-      url "https://github.com/Goldziher/scythe/releases/download/v0.22.2/scythe-x86_64-apple-darwin.tar.gz"
-      sha256 "afea1113f64c5624d74efb44e4b24ba75cc9505ad6509c9f31dff3ba235e22cd"
-    end
-  end
 
   def install
     bin.install "scythe"
